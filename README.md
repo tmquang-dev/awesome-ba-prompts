@@ -245,7 +245,7 @@ flowchart TD
 
 ## 🤝 Đóng Góp & Giấy Phép
 
-* **Tác giả phát triển bộ skill**: Tích hợp & Mở rộng bởi [Antigravity Community](https://github.com).
+* **Tác giả phát triển bộ skill**: Tích hợp & Mở rộng bởi [Quang](https://github.com/tmquang-dev).
 * **Nguồn cảm hứng**: Dựa trên nghiên cứu từ [BAvolta.com](https://bavolta.com) bởi Mindaugas.
 * **Giấy phép (License)**: Dự án được phát hành dưới giấy phép [MIT License](LICENSE) — Bạn hoàn toàn tự do sử dụng, tùy biến và chia sẻ cho mục đích cá nhân lẫn thương mại.
 
