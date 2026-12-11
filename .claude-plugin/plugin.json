@@ -1,0 +1,24 @@
+{
+  "name": "ba-copilot-pro",
+  "version": "2.2.0",
+  "description": "Agentic Business Analysis Operating System: 7 full-lifecycle playbooks (discovery through UAT & release), deterministic Python ROI/IRR & traceability scripts, AI-feature BA, and BA Career Coach.",
+  "author": {
+    "name": "Quang",
+    "url": "https://github.com/tmquang-dev"
+  },
+  "homepage": "https://github.com/tmquang-dev/awesome-ba-prompts",
+  "repository": "https://github.com/tmquang-dev/awesome-ba-prompts",
+  "license": "MIT",
+  "keywords": [
+    "business-analysis",
+    "requirements",
+    "user-stories",
+    "gherkin",
+    "bpmn",
+    "mermaid",
+    "roi",
+    "ai-product",
+    "agent-skills"
+  ],
+  "skills": "./skills"
+}

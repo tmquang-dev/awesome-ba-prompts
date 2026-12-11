@@ -1,0 +1,22 @@
+{
+  "name": "awesome-ba-prompts",
+  "interface": {
+    "displayName": "BA Copilot Pro"
+  },
+  "plugins": [
+    {
+      "name": "ba-copilot-pro",
+      "version": "2.2.0",
+      "description": "Agentic Business Analysis Operating System: 7 full-lifecycle playbooks (discovery through UAT & release), deterministic Python ROI/IRR & traceability scripts, AI-feature BA, and BA Career Coach.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

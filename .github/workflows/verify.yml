@@ -1,0 +1,72 @@
+name: Verify BA Copilot Pro
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python unit & repository integrity tests
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Verify strict traceability & Mermaid safety on examples
+        run: python3 -B skills/ba-copilot-pro/scripts/check_traceability.py --strict skills/ba-copilot-pro/examples
+
+      - name: Verify financial calculator CLI (step + ramp-up + variable OPEX + leakage tail risk)
+        run: |
+          python3 -B skills/ba-copilot-pro/scripts/financial_case_calc.py \
+            --capex 1200 --build-months 3 --horizon-months 24 \
+            --monthly-benefit 600 --monthly-opex 60 --variable-opex 120 \
+            --ramp-curve 25,60,100 --leakage-stress 100 --discount-rate 0.10 --format json > /dev/null
+
+      - name: Verify Unix installer syntax, missing-arg handling & project roundtrip
+        run: |
+          bash -n install/install.sh
+          ! bash install/install.sh --target 2>/dev/null
+          mkdir -p /tmp/ba-ci-proj
+          bash install/install.sh --project /tmp/ba-ci-proj
+          test -f /tmp/ba-ci-proj/.agents/skills/ba-copilot-pro/SKILL.md
+          test -f /tmp/ba-ci-proj/.agents/skills/ba-career-coach/SKILL.md
+          test ! -d /tmp/ba-ci-proj/.agents/skills/ba-copilot-pro/scripts/__pycache__
+          bash install/install.sh --project /tmp/ba-ci-proj --uninstall
+          test ! -d /tmp/ba-ci-proj/.agents/skills/ba-copilot-pro
+
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python unit & repository integrity tests on Windows
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Verify PowerShell installer (copy, junction, no __pycache__, uninstall)
+        shell: pwsh
+        run: |
+          $tmp = Join-Path $env:TEMP "ba-ci-win"
+          New-Item -ItemType Directory -Force $tmp | Out-Null
+          .\install\install.ps1 -Project $tmp
+          if (-not (Test-Path (Join-Path $tmp ".agents\skills\ba-copilot-pro\SKILL.md"))) { throw "Copy failed" }
+          if (Test-Path (Join-Path $tmp ".agents\skills\ba-copilot-pro\scripts\__pycache__")) { throw "__pycache__ leaked" }
+          .\install\install.ps1 -Project $tmp -Link
+          if (-not (Test-Path (Join-Path $tmp ".agents\skills\ba-career-coach\SKILL.md"))) { throw "Junction failed" }
+          .\install\install.ps1 -Project $tmp -Uninstall
+          if (Test-Path (Join-Path $tmp ".agents\skills\ba-copilot-pro")) { throw "Uninstall failed" }
+          Remove-Item -Recurse -Force $tmp

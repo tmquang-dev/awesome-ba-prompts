@@ -1,256 +1,179 @@
-# 🚀 BA Copilot Pro — The Complete AI Toolkit for Business Analysts
+# 🚀 BA Copilot Pro v2.2 — Universal Multi-Agent Business Analysis OS
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Prompts: 43+ Templates](https://img.shields.io/badge/Prompts-43%2B%20Templates-orange.svg)](#-danh-mục-43-prompt-templates-chuẩn-hóa)
-[![Diagrams: Mermaid](https://img.shields.io/badge/Visuals-Mermaid%20JS-ff69b4.svg)](#module-10-sơ-đồ-trực-quan-mermaid-visual-diagrams)
-[![Standard: INVEST & Gherkin](https://img.shields.io/badge/Standard-INVEST%20%7C%20Gherkin%20%7C%20BPMN-success.svg)](#)
+> **Language:** **English** | [Tiếng Việt](README.vi.md)
 
-> **Bộ công cụ & Thư viện Prompt AI toàn diện dành cho Business Analyst (BA), Product Owner (PO) và Solution Architect.**  
-> Được phát triển và chuẩn hóa dựa trên thư viện **43 Prompt thực chiến của BAvolta**, mở rộng thêm hệ thống trực quan hóa **Mermaid Diagrams**, ma trận phân tích kỹ thuật và các biểu mẫu chuẩn quốc tế (BABOK, Agile/Scrum, INVEST, Gherkin).
+[![Version: 2.2 Hardened](https://img.shields.io/badge/Version-2.2%20Hardened-blue.svg)](CHANGELOG.md)
+[![Spec: agentskills.io](https://img.shields.io/badge/Standard-agentskills.io-purple.svg)](https://agentskills.io)
+[![Agents: Claude | Codex | Cursor | Copilot | Gemini | OpenCode](https://img.shields.io/badge/Agents-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode-00b894.svg)](#-quick-install-for-any-ai-agent)
+[![CI: Python Tests + Traceability](https://img.shields.io/badge/CI-Unit%20Tests%20%2B%20Strict%20Linter-brightgreen.svg)](.github/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+> **An open-standard ([`agentskills.io`](https://agentskills.io)) Agentic Business Analysis Operating System for Business Analysts, Product Owners, Product Managers, and Solution Architects.**  
+> Built for **Claude Code, OpenAI Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Antigravity** — and **ChatGPT / Claude.ai Web Projects**. Works in **any user language** automatically (English, Vietnamese, Japanese, German, Spanish, etc.).
 
-## 📖 Mục Lục
-1. [Giới Thiệu Chung](#-giới-thiệu-chung)
-2. [4 Nguyên Tắc Cốt Lõi (BAvolta Philosophy)](#-4-nguyên-tắc-cốt-lõi-bavolta-philosophy)
-3. [Cấu Trúc Thư Mục](#-cấu-trúc-thư-mục)
-4. [Danh Mục 43 Prompt Templates Chuẩn Hóa](#-danh-mục-43-prompt-templates-chuẩn-hóa)
-5. [Hướng Dẫn Cài Đặt & Tích Hợp](#-hướng-dẫn-cài-đặt--tích-hợp)
-6. [Hướng Dẫn Sử Dụng Thực Chiến](#-hướng-dẫn-sử-dụng-thực-chiến)
-7. [Ví Dụ Mẫu (Sample Outputs)](#-ví-dụ-mẫu-sample-outputs)
-8. [Best Practices Khi Sử Dụng AI Cho BA](#-best-practices-khi-sử-dụng-ai-cho-ba)
-9. [Đóng Góp & Giấy Phép](#-đóng-góp--giấy-phép)
+📚 **Start here after installing:** **[Complete Usage Guide](docs/USAGE_GUIDE.md)** · **[35+ Prompt Cookbook](docs/PROMPT_COOKBOOK.md)** · **[RED–GREEN Benchmark Report](evals/red_green_verification_report.md)** · **[Changelog](CHANGELOG.md)**
 
 ---
 
-## 🌟 Giới Thiệu Chung
+## ⚡ Quick Install (For Any AI Agent)
 
-Trong kỷ nguyên AI tạo sinh (GenAI), thách thức lớn nhất của một Business Analyst không phải là thiếu công cụ, mà là hiện tượng **"Garbage In, Garbage Out"** — prompt quá chung chung dẫn đến kết quả trả về hời hợt, thiếu ngữ cảnh và không thể áp dụng vào dự án thực tế.
-
-**BA Copilot Pro** ra đời nhằm giải quyết triệt để vấn đề này bằng cách:
-* Biến AI từ một cỗ máy sinh nội dung đơn thuần thành **một đối tác tư duy (Collaborative Thinking Partner)** và một **Senior BA cố vấn**.
-* Đóng gói sẵn **43 Prompt chuyên sâu** bao phủ 100% vòng đời phân tích nghiệp vụ: từ nghiên cứu Stakeholder, khơi gợi yêu cầu, viết User Story, phân tích GAP/Impact, vẽ sơ đồ quy trình, đến thẩm định rủi ro và bảo vệ phạm vi dự án.
-* Tự động phản biện (*Self-Critique*), bóc tách trường hợp ngoại lệ (*Edge Cases*) và chuẩn hóa dữ liệu đầu ra dưới dạng Bảng Markdown, Sơ đồ Mermaid, Cú pháp Gherkin.
-
----
-
-## ⚡ 4 Nguyên Tắc Cốt Lõi (BAvolta Philosophy)
-
-```
-       ┌────────────────────────────────────────────────────────┐
-       │             4 NGUYÊN TẮC VÀNG CỦA BA COPILOT           │
-       └────────────────────────────────────────────────────────┘
-                                   │
-         ┌─────────────────────────┼─────────────────────────┐
-         ▼                         ▼                         ▼
-┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
-│  Ask Questions   │      │    Context is    │      │  Self-Critique   │
-│ Before Answering │      │    Everything    │      │     and Fix      │
-│  (5 Chữ Vàng)    │      │(Cá nhân hóa 100%)│      │(Nâng cấp bản thảo│
-└──────────────────┘      └──────────────────┘      └──────────────────┘
-                                   │
-                                   ▼
-                        ┌──────────────────┐
-                        │   Quy Tắc 70 / 30│
-                        │ (AI 70% Cơ học - │
-                        │  BA 30% Đánh giá)│
-                        └──────────────────┘
-```
-
-1. **"Ask me questions before answering" (Hỏi trước khi làm)**:
-   * AI sẽ không vội vàng sinh ngay một tài liệu mẫu chung chung. Thay vào đó, AI chủ động đặt từ **3 - 5 câu hỏi trọng tâm** để làm rõ bối cảnh nghiệp vụ, người dùng mục tiêu, ràng buộc kỹ thuật và ngân sách trước khi bắt đầu.
-2. **Context is everything (Ngữ cảnh là số 1)**:
-   * Mọi câu trả lời phải gắn chặt với domain cụ thể (Fintech, E-commerce, SaaS, Logistics, EdTech, Y tế...).
-3. **Self-Critique & Fix (Tự phản biện và vá lỗ hổng)**:
-   * Sau khi sinh bản thảo đầu tiên, AI tự đặt câu hỏi: *"Tiêu chí này đã đủ testable chưa? Còn thiếu edge cases nào? Đội Dev có đủ thông tin để code không?"* và tự nâng cấp bản thảo lên độ hoàn thiện 90-95%.
-4. **Phân định 70 / 30 (AI Draft - Human Polish)**:
-   * AI xử lý 70% công việc cơ học (cấu trúc, bao quát kịch bản, định dạng bảng, từ điển dữ liệu); BA giữ 30% quan trọng nhất (quan hệ con người, nhạy cảm chính trị doanh nghiệp, quyết định cuối cùng).
-
----
-
-## 📂 Cấu Trúc Thư Mục
-
+### Option 1: 1-Line Universal CLI *(Recommended)*
+Works with **Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Windsurf, Antigravity**:
 ```bash
-ba-copilot-pro/
-├── README.md                                # Tài liệu tổng quan và hướng dẫn sử dụng
-├── SKILL.md                                 # File định nghĩa Skill chuẩn cho Antigravity AI
-├── references/                              # Thư viện 43 Prompts chia theo 10 Module chuyên đề
-│   ├── 01_meeting_prep_and_elicitation.md   # Prompts 1 - 8: Chuẩn bị họp & Khơi gợi yêu cầu
-│   ├── 02_requirements_and_user_stories.md  # Prompts 9 - 13: User Story, INVEST, Gherkin AC, BRD, Data Dictionary
-│   ├── 03_stakeholder_and_governance.md     # Prompts 14 - 16: Bản đồ Stakeholder, Ma trận RACI, Xử lý xung đột
-│   ├── 04_process_modeling_and_analysis.md  # Prompts 17 - 21: BPMN, AS-IS to TO-BE, Viết SOP, 5 Whys RCA
-│   ├── 05_gap_prioritization_and_finance.md # Prompts 22 - 24: Soi lỗ hổng GAP, MoSCoW, Business Case (ROI/TCO)
-│   ├── 06_communication_and_change_mgmt.md # Prompts 25 - 28: Email tiến độ, Tin nhắn nhanh, Dịch Dev->Biz, Change Request
-│   ├── 07_quality_review_and_audits.md      # Prompts 29 - 32: Audit yêu cầu, Audit Use Case, Audit Giả định rủi ro
-│   ├── 08_agile_and_project_safeguards.md   # Prompts 33 - 38: Scope Creep, Risk Register, Sprint Planning, Pre-Mortem
-│   ├── 09_career_and_skill_building.md      # Prompts 39 - 43: Chuyển đổi CV sang BA, Mock Interview, Chấm điểm A-F
-│   └── 10_mermaid_visual_diagrams.md        # Mở rộng: Mẫu sơ đồ Flowchart, Sequence, State Machine, ERD
-└── examples/                                # Các sản phẩm mẫu thực tế hoàn chỉnh
-    ├── example_user_story_with_gherkin.md   # Mẫu US Rút tiền ví điện tử + AC Gherkin + Self-critique
-    └── example_brd_full_cycle.md            # Mẫu Mini-BRD Hệ thống chiết khấu đại lý (Partner Rebates)
+npx skills add tmquang-dev/awesome-ba-prompts
 ```
 
----
+### Option 2: Claude Code Native Plugin Marketplace
+```text
+/plugin marketplace add tmquang-dev/awesome-ba-prompts
+/plugin install ba-copilot-pro@awesome-ba-prompts
+```
 
-## 📚 Danh Mục 43 Prompt Templates Chuẩn Hóa
-
-### Module 01: Chuẩn Bị Họp & Khơi Gợi Yêu Cầu (Elicitation)
-* [x] **Prompt 1**: *Stakeholder Research Brief* — Lập hồ sơ nghiên cứu chân dung stakeholder trước buổi gặp quan trọng.
-* [x] **Prompt 2**: *Meeting Agenda with Discovery Questions* — Thiết kế nghị trình họp 60 phút ưu tiên câu hỏi khơi gợi.
-* [x] **Prompt 3**: *Pre-Meeting Risk Assessment* — Đánh giá rủi ro xung đột và phát hiện "silent stakeholders".
-* [x] **Prompt 4**: *Stakeholder Simulation (Roleplay)* — Đóng vai mô phỏng stakeholder khó tính để luyện phỏng vấn.
-* [x] **Prompt 5**: *Meeting Notes to Structured Requirements* — Chuyển đổi ghi chép thô thành danh sách yêu cầu có cấu trúc.
-* [x] **Prompt 6**: *Meeting Summary & Action Items* — Tóm tắt cuộc họp gửi email (<400 từ) tập trung vào quyết định và việc cần làm.
-* [x] **Prompt 7**: *Interview Question Generator* — Sinh 10 câu hỏi phỏng vấn hình phễu từ tổng quan đến chi tiết.
-* [x] **Prompt 8**: *Elicitation Plan Builder* — Lập kế hoạch khơi gợi yêu cầu 1 trang lựa chọn kỹ thuật tối ưu cho từng nhóm.
-
-### Module 02: Đặc Tả Yêu Cầu & Agile Stories
-* [x] **Prompt 9**: *User Stories with Acceptance Criteria* — Viết Story INVEST kèm tiêu chí Gherkin (`Given-When-Then`) & Self-critique.
-* [x] **Prompt 10**: *Epic & Story Slicer* — Chia nhỏ Epic quá khổ theo 4 chiến lược (Workflow, User type, Data variation, Exception).
-* [x] **Prompt 11**: *Requirements Document Scaffold* — Hỏi 5-7 câu bối cảnh trước khi dựng khung tài liệu BRD/FRD.
-* [x] **Prompt 12**: *Business Rules Extraction* — Bóc tách quy tắc nghiệp vụ (Constraint, Computation, Derivation, Inference).
-* [x] **Prompt 13**: *Data Dictionary Generator* — Lập từ điển dữ liệu chuẩn snake_case, validation rules, kiểu dữ liệu và giá trị mẫu.
-
-### Module 03: Phân Tích Stakeholder & Quản Trị
-* [x] **Prompt 14**: *Stakeholder Map Generator* — Lập ma trận Quyền lực/Mối quan tâm (Interest/Influence) và chiến lược cá nhân hóa.
-* [x] **Prompt 15**: *RACI Matrix Generator & Bottleneck Audit* — Phân bổ RACI và kiểm tra quá tải trách nhiệm / điểm nghẽn.
-* [x] **Prompt 16**: *Conflict Resolution Strategy* — Tìm nhu cầu ngầm bên dưới và đề xuất 3 phương án hòa giải xung đột.
-
-### Module 04: Mô Hình Hóa & Phân Tích Quy Trình
-* [x] **Prompt 17**: *Process Description to Workflow* — Chuyển văn bản mô tả thành luồng tuần tự có điểm rẽ nhánh [DECISION].
-* [x] **Prompt 18**: *BPMN-Ready Process Structure* — Chuẩn hóa các thành phần BPMN (Pools, Lanes, Tasks, Gateways, Message flows).
-* [x] **Prompt 19**: *As-Is to To-Be Analysis* — Đề xuất quy trình tương lai giải quyết triệt để các điểm nghẽn của hiện trạng.
-* [x] **Prompt 20**: *SOP Writer* — Viết hướng dẫn vận hành chuẩn từng bước cho nhân viên tuần đầu tiên.
-* [x] **Prompt 21**: *Root Cause Analysis (5 Whys RCA)* — Phân tích nguyên nhân gốc rễ thay vì chữa triệu chứng bề nổi.
-
-### Module 05: Phân Tích GAP, Ưu Tiên Hóa & Bài Toán Tài Chính
-* [x] **Prompt 22**: *Requirements Gap Identification* — Soi lỗ hổng về phạm vi, hành trình người dùng, NFRs và tính khả vết.
-* [x] **Prompt 23**: *MoSCoW Prioritization with Rationale* — Xếp hạng Must/Should/Could/Won't kèm 1 câu lý do bảo vệ thuyết phục.
-* [x] **Prompt 24**: *Business Case Financial Summary* — Tính toán ROI, thời gian hoàn vốn (Payback Period), TCO và tóm tắt cho CFO.
-
-### Module 06: Giao Tiếp & Quản Lý Thay Đổi
-* [x] **Prompt 25**: *Stakeholder Update Email* — Soạn email báo cáo tiến độ dự án súc tích (<300 từ) cho ban lãnh đạo.
-* [x] **Prompt 26**: *Quick Stakeholder Message* — Soạn tin nhắn Slack/Teams giải quyết công việc nhanh (<100 từ).
-* [x] **Prompt 27**: *Technical-to-Business Translation* — Dịch thuật ngữ kỹ thuật phức tạp của Dev sang ngôn ngữ kinh doanh (<200 từ).
-* [x] **Prompt 28**: *Change Request Impact Analysis* — Phân tích tác động 6 chiều khi có yêu cầu thay đổi tính năng giữa chừng.
-
-### Module 07: Kiểm Tra Chất Lượng & Tự Audit
-* [x] **Prompt 29**: *Requirements Quality Review* — Quét lỗi mơ hồ, kiểm tra tính test được và tính mâu thuẫn của yêu cầu.
-* [x] **Prompt 30**: *Use Case Review* — Kiểm tra tính toàn diện của Use Case (Pre-conditions, Happy Path, Alternate Flows).
-* [x] **Prompt 31**: *Stakeholder Register Audit* — Phát hiện các nhóm đối tượng bị bỏ sót hoặc chiến lược tiếp cận chung chung.
-* [x] **Prompt 32**: *Assumptions Audit (Danger Rating)* — Lập bảng đánh giá độ nguy hiểm của các giả định chưa được kiểm chứng.
-
-### Module 08: Agile & Bảo Vệ Dự Án
-* [x] **Prompt 33**: *Scope Creep Detection* — So khớp danh sách tính năng phát sinh với Scope Statement ban đầu.
-* [x] **Prompt 34**: *Project Risk Register Builder* — Lập bảng theo dõi 10 rủi ro chính kèm dấu hiệu cảnh báo sớm (Early Warning Signs).
-* [x] **Prompt 35**: *Cross-Artifact Consistency Check* — Kiểm tra tính nhất quán chéo giữa BRD, Use Cases và Stakeholder Register.
-* [x] **Prompt 36**: *Sprint Planning Support* — Tối ưu hóa khối lượng Backlog đưa vào Sprint dựa trên Capacity và Business Value.
-* [x] **Prompt 37**: *Retrospective & Lessons Learned* — Phân tích cải tiến quy trình sau mỗi Sprint theo cơ chế 5 Whys.
-* [x] **Prompt 38**: *Solution Pre-Mortem* — Dự báo 5 kịch bản thất bại sau 12 tháng triển khai để phòng ngừa từ sớm.
-
-### Module 09: Chuyển Ngành & Luyện Phỏng Vấn BA
-* [x] **Prompt 39**: *Translate Experience into BA Language* — Chuyển đổi kinh nghiệm cũ sang thuật ngữ chuẩn BA trên CV.
-* [x] **Prompt 40**: *BA Interview Simulation* — Phỏng vấn thử 8-10 câu hỏi hóc búa kèm nhận xét điểm yếu và gợi ý sửa.
-* [x] **Prompt 41**: *Practice Case Generator* — Tạo đề bài thực hành gắn liền với ngành nghề bạn đã quen thuộc.
-* [x] **Prompt 42**: *Learn Concept Through Background* — Giải thích các khái niệm BA khó hiểu bằng phép ẩn dụ từ công việc cũ.
-* [x] **Prompt 43**: *Mock Senior BA Review* — Nhờ Senior BA chấm điểm gắt gao theo thang A-F cho tài liệu tự làm.
-
-### Module 10: Sơ Đồ Trực Quan (Mermaid Visual Diagrams)
-* [x] **Visual Prompt 1**: *Business Process Flowchart* — Sơ đồ luồng quy trình nghiệp vụ phân làn (Subgraphs/Swimlanes).
-* [x] **Visual Prompt 2**: *System Sequence Diagram* — Sơ đồ tuần tự tương tác API, Frontend, Backend và cổng thanh toán bên thứ ba.
-* [x] **Visual Prompt 3**: *Entity State Diagram* — Sơ đồ vòng đời trạng thái dữ liệu (Draft -> Submitted -> Approved -> Disbursed).
-* [x] **Visual Prompt 4**: *Entity Relationship Diagram (ERD)* — Sơ đồ quan hệ thực thể, khóa chính/ngoại và tính đếm (Cardinality).
-
----
-
-## 💻 Hướng Dẫn Cài Đặt & Tích Hợp
-
-### Cách 1: Sử dụng làm Antigravity Skill (Khuyến nghị)
-Copy toàn bộ thư mục `ba-copilot-pro` vào thư mục Skills cấu hình của Antigravity:
+### Option 3: No Node.js? Use Cross-Platform Installers
 ```bash
-# Windows
-xcopy /E /I "D:\MyProject\Skills\ba-copilot-pro" "%USERPROFILE%\.gemini\config\skills\ba-copilot-pro"
-
-# macOS / Linux
-cp -r ./ba-copilot-pro ~/.gemini/config/skills/ba-copilot-pro
+git clone https://github.com/tmquang-dev/awesome-ba-prompts.git
+cd awesome-ba-prompts
 ```
-*Antigravity sẽ tự động nhận diện `SKILL.md` và kích hoạt bộ công cụ khi bạn trò chuyện về các chủ đề Business Analysis.*
 
-### Cách 2: Sử dụng với Claude Projects / ChatGPT Custom GPT / Cursor / Copilot
-1. Tạo một Project mới trên **Claude.ai** hoặc **ChatGPT**.
-2. Tải file `SKILL.md` lên phần **Project Instructions** hoặc **Custom Instructions**.
-3. Tải các file trong thư mục `references/` lên phần **Project Knowledge / Files**.
-4. Bắt đầu tương tác với các câu lệnh ngắn gọn!
+- **macOS / Linux:**
+  ```bash
+  ./install/install.sh                        # Default: ~/.agents/skills/ (cross-agent standard)
+  ./install/install.sh --target detect --link # Auto-detect all installed agents & symlink
+  ./install/install.sh --target claude        # Or: codex | cursor | copilot | gemini | opencode | all
+  ./install/install.sh --project /path/to/app # Install into a shared team repo (.agents/skills/)
+  ```
+- **Windows (PowerShell 5.1 & 7+):**
+  ```powershell
+  .\install\install.ps1                        # Default: %USERPROFILE%\.agents\skills\
+  .\install\install.ps1 -Target detect -Link   # Auto-detect all installed agents & create junctions
+  .\install\install.ps1 -Target claude         # Or: codex | cursor | copilot | gemini | opencode | all
+  .\install\install.ps1 -Project "C:\path\app" # Install into a shared team repo (.agents\skills\)
+  ```
+
+### Option 4: ChatGPT Projects / Claude.ai Web UI
+1. Create a **Project** in ChatGPT or Claude.ai.
+2. Paste [skills/ba-copilot-pro/SKILL.md](skills/ba-copilot-pro/SKILL.md) into **Project Instructions**.
+3. Upload [skills/ba-copilot-pro/playbooks/](skills/ba-copilot-pro/playbooks/) and [skills/ba-copilot-pro/templates/](skills/ba-copilot-pro/templates/) into **Project Files**. *(Optional: upload `scripts/financial_case_calc.py` with Code Interpreter enabled!)*
 
 ---
 
-## 🎯 Hướng Dẫn Sử Dụng Thực Chiến
+## 🎯 3-Minute Quickstart & Top 6 Ready-to-Use Prompts
 
-### Ví Dụ 1: Viết User Story kèm Tiêu chí Gherkin & Edge Cases
-```text
-Hãy đóng vai Senior BA. Viết User Story và Acceptance Criteria chi tiết cho tính năng:
-"Người dùng yêu cầu hoàn tiền đơn hàng E-commerce khi hàng bị lỗi".
-Áp dụng quy tắc INVEST, viết AC chuẩn Given/When/Then và tự phản biện các edge cases (mất mạng, hết hạn hoàn tiền, hoàn một phần).
-```
+Open a **new session** in your AI agent and paste any of these short starters (replace `[...]` with your context — you can write in **any language**):
 
-### Ví Dụ 2: Dựng Sơ Đồ Quy Trình Phân Làn Bằng Mermaid
-```text
-Vẽ sơ đồ quy trình nghiệp vụ (Mermaid Flowchart) cho luồng:
-"Phê duyệt hợp đồng mua sắm thiết bị trên 500 triệu đồng".
-Bao gồm các làn (swimlanes): Nhân viên đề xuất, Trưởng phòng, Kế toán trưởng, Tổng giám đốc.
-```
-
-### Ví Dụ 3: Luyện Phỏng Vấn Thử Trước Buổi Tuyển Dụng
-```text
-Đóng vai Trưởng phòng BA tại một ngân hàng số đang phỏng vấn tôi cho vị trí BA.
-Hãy hỏi tôi từng câu một, xoáy sâu vào kỹ năng xử lý xung đột yêu cầu giữa Khối Kinh doanh và Khối Rủi ro. Sau 5 câu hãy chấm điểm và nhận xét thẳng thắn cho tôi.
-```
-
----
-
-## 📊 Ví Dụ Mẫu (Sample Outputs)
-
-### Sơ Đồ Mermaid Sinh Ra Từ Skill (Flowchart Mẫu)
-
-```mermaid
-flowchart TD
-    Start([Khách hàng gửi yêu cầu hoàn tiền]) --> Step1[CSKH tiếp nhận & kiểm tra hạn 7 ngày]
-    Step1 --> Decision1{Còn trong hạn 7 ngày?}
-    
-    Decision1 -- Không --> Reject1[Từ chối hoàn tiền & Thông báo lý do] --> End1([Kết thúc])
-    Decision1 -- Có --> Step2[Tạo mã vận đơn thu hồi hàng về kho]
-    
-    Step2 --> Step3[Kho nhận hàng & đối soát tình trạng]
-    Step3 --> Decision2{Hàng còn nguyên vẹn/Lỗi do NSX?}
-    
-    Decision2 -- Sai lệch --> Reject2[Từ chối hoàn tiền & Gửi trả hàng] --> End1
-    Decision2 -- Đạt chuẩn --> Step4[Kế toán duyệt lệnh hoàn tiền tự động]
-    
-    Step4 --> Step5[Tiền về ví/tài khoản khách trong 24h]
-    Step5 --> Success([Hoàn tất hoàn tiền])
-```
-
----
-
-## 🛡️ Best Practices Khi Sử Dụng AI Cho BA
-
-| Nên Làm (Do's) | Không Nên Làm (Don'ts) |
+| Goal | Copy-Paste Starter Prompt |
 | :--- | :--- |
-| ✅ **Ẩn danh hóa dữ liệu (Anonymize)**: Thay thế tên khách hàng thực, số CMND/CCCD, thẻ tín dụng bằng dữ liệu giả định trước khi đưa vào AI. | ❌ **Tuyệt đối không paste dữ liệu nhạy cảm**: Không đưa thông tin PII, bí mật kinh doanh, mã nguồn bảo mật vào AI công cộng. |
-| ✅ **Thúc đẩy hội thoại 2 chiều**: Cung cấp mục tiêu kinh doanh, ngân sách và đối tượng người dùng cụ thể. | ❌ **Không chấp nhận bản nháp đầu tiên mà không kiểm duyệt**: AI có thể tạo ra văn phong bóng bẩy nhưng sai logic nghiệp vụ. |
-| ✅ **Kiểm chứng tính khả thi kỹ thuật**: Luôn cùng Tech Lead và QA rà soát lại trước khi ký duyệt tài liệu. | ❌ **Không dùng AI thay thế giao tiếp con người**: Đừng để AI đi đàm phán quan hệ chính trị hay đọc cảm xúc của Stakeholder trong phòng họp. |
+| **1. Guided Discovery (Vague Idea)** | `"I want to build [1-sentence idea]. Do NOT draft yet — run a Guided Discovery interview (1–2 questions/turn with recommended A/B/C options) to lock scope and rules."` |
+| **2. Urgent Sprint User Story** | `"Write an Agent-Ready User Story + Gherkin AC for [feature & limits]. Urgent for Sprint Planning — ship the full draft now with danger-rated assumptions and <=3 blocking A/B/C decisions."` |
+| **3. Brownfield Change Request** | `"Inspect the current codebase/schemas in this repo and run a 6-dimension Change Request Impact Analysis for [describe CR]. Include rollback triggers, 3 delivery options, and a BLUF email (<250w)."` |
+| **4. CFO ROI Business Case** | `"Build a CFO business case for [project]: CAPEX [X] (build [N]m), OPEX [Y]/mo, benefit [Z]/mo from Month [M] with ramp curve [25,60,100%], [24]m horizon, WACC [10%]. Run financial_case_calc.py with Discounted Payback, IRR, sensitivity & Hard vs. Soft savings audit."` |
+| **5. AI / LLM Feature Spec** | `"Write an Agent-Ready spec for an AI feature: [description]. Enforce LLM vs. Deterministic Rule Engine boundary, Routing Decision Table, EVAL contract, Prompt Injection Gherkin AC, and peak-surge token caps."` |
+| **6. Migration, UAT & Go-Live** | `"Generate a Data Migration spec, UAT Execution Pack (Entry/Exit criteria + S1–S4 triage), full RTM, Go/No-Go checklist, and 30/60/90-day KPI audit plan from docs/ba/."` |
+
+👉 **Need more?** See **[docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)** (6-Stage End-to-End Pipeline, Rigor Tiers, Brownfield tips, Web UI, FAQ) and **[docs/PROMPT_COOKBOOK.md](docs/PROMPT_COOKBOOK.md)** (**35+ Copy-Paste Starters & Multi-Step Combos**).
 
 ---
 
-## 🤝 Đóng Góp & Giấy Phép
+## 🌟 Why v2.2? (Chatbot Prompts vs. Hardened Agentic BA OS)
 
-* **Tác giả phát triển bộ skill**: Tích hợp & Mở rộng bởi [Quang](https://github.com/tmquang-dev).
-* **Nguồn cảm hứng**: Dựa trên nghiên cứu từ [BAvolta.com](https://bavolta.com) bởi Mindaugas.
-* **Giấy phép (License)**: Dự án được phát hành dưới giấy phép [MIT License](LICENSE) — Bạn hoàn toàn tự do sử dụng, tùy biến và chia sẻ cho mục đích cá nhân lẫn thương mại.
+| Dimension | v1.0 (Static Prompt Library) | v2.2 (Universal Hardened Agentic BA OS) |
+| :--- | :--- | :--- |
+| **Portability & Context Budget** | Single-runtime focus; bloated trigger description risked context eviction. | Open **`agentskills.io`** spec (~70-line router), Claude/Codex/AAIF manifests, Rigor Tiers (`Lite/Standard/Enterprise`), zero local tool/skill lock-in. |
+| **Grounding & Brownfield** | Required manual copy-pasting (`[Paste notes/schema]`). | **Workspace-First**: inspects code, schemas, API routes, docs, and connected MCPs/CLIs before asking or assuming; tags provenance (`[CODE]`, `[CONFIRMED]`, `[ASSUMPTION]`). |
+| **Clarification UX** | Asked 5–7 long open-ended questions even when urgent. | **Adaptive Discovery**: 1–2 questions with A/B/C defaults in discovery mode; instant complete draft + Danger-Rated Assumptions in urgent mode. |
+| **Specification Rigor** | Narrative prose + performative self-critique; missed concurrency & reconciliation traps. | **Agent-Ready Specs**: Traceability IDs (`OBJ → FR → BR → US → AC → NFR/EVAL`), **Decision Tables**, **State Transition Matrices**, **Constraints Matrices**, and inline **3-Lens Adversarial Audit**. |
+| **Math & Consistency** | Mental arithmetic for ROI; manual cross-checking. | Deterministic **Python 3 scripts** (stdlib only) for 0% arithmetic drift and automated traceability/ambiguity linting. |
+| **2026+ AI Product BA** | No coverage for AI/LLM features; fragile Mermaid syntax. | Dedicated **Playbook 06 for AI/LLM features** (Eval Gates, Prompt Injection, Circuit Breakers, Token Surge), syntax-safe Mermaid, and standalone `.html` clickable prototypes. |
+| **Zero-Overhead Career Prep** | Bundled CV/interview coaching into project delivery skill. | Split into companion skill **`ba-career-coach`** (`disable-model-invocation: true`, **0 background tokens**). |
 
 ---
 
-<div align="center">
-  <sub>Được thiết kế với sự tận tâm dành riêng cho cộng đồng Business Analyst Việt Nam & Quốc tế.</sub>
-</div>
+## 📂 Repository Architecture
+
+```text
+awesome-ba-prompts/
+├── README.md                                  # English overview (default)
+├── README.vi.md                               # Vietnamese overview
+├── CHANGELOG.md                               # Semantic release history
+├── CONTRIBUTING.md                            # Contribution & local verification guide
+├── LICENSE                                    # MIT
+├── .github/workflows/verify.yml               # GitHub Actions CI (unittest, linter, installer checks)
+├── docs/                                      # Human-facing guides (zero agent token overhead!)
+│   ├── USAGE_GUIDE.md                         # Complete 7-part operational guide (EN)
+│   ├── PROMPT_COOKBOOK.md                     # 35+ Agentic Prompt Starters & Combos (EN)
+│   └── vi/                                    # Complete Vietnamese guides & cookbook
+├── .claude-plugin/                            # Claude Code plugin & marketplace manifests
+├── .codex-plugin/                             # OpenAI Codex plugin manifest
+├── .agents/plugins/                           # AAIF open marketplace manifest
+├── install/                                   # install.sh (macOS/Linux) & install.ps1 (Windows)
+├── skills/                                    # Standard `agentskills.io` & `npx skills add` root
+│   ├── ba-copilot-pro/
+│   │   ├── SKILL.md                           # Compact SDO router & Core Operating Contract
+│   │   ├── playbooks/                         # 7 full-lifecycle Agentic SOPs (Progressive Disclosure)
+│   │   │   ├── 01_discovery_elicitation.md
+│   │   │   ├── 02_specs_stories_rules.md
+│   │   │   ├── 03_process_visuals_prototypes.md
+│   │   │   ├── 04_strategy_finance_governance.md
+│   │   │   ├── 05_audit_safeguards_impact.md
+│   │   │   ├── 06_ai_feature_ba.md
+│   │   │   └── 07_uat_migration_release.md
+│   │   ├── templates/                         # 5 structural output contracts (Story, BRD, CR, AI, UAT/Migration)
+│   │   ├── scripts/                           # Zero-dependency Python 3 verification scripts
+│   │   │   ├── financial_case_calc.py         # ROI, Simple/Discounted Payback, IRR, NPV, Ramp-Up, 4-Way Sensitivity
+│   │   │   └── check_traceability.py          # Directional coverage, US->AC check, ambiguity & Mermaid safety linter
+│   │   └── examples/                          # 2 gold-standard specs (45/45 IDs pass --strict)
+│   └── ba-career-coach/
+│       └── SKILL.md                           # Companion career coaching skill (0 context load)
+├── tests/                                     # Automated Python unit & repo-integrity suite
+│   └── test_scripts.py
+└── evals/                                     # Public RED–GREEN pressure tests & proof report
+```
+
+---
+
+## 📚 7 Full-Lifecycle Agentic Playbooks
+
+1. **[01_discovery_elicitation.md](skills/ba-copilot-pro/playbooks/01_discovery_elicitation.md):** **Anti-Order-Taker Problem Framing** (JTBD/Impact Mapping, Cost of Doing Nothing, `$0` process alternatives), stakeholder intel & silent-stakeholder detection, Guided Discovery (A/B/C), 60-min workshops, roleplay, multimodal notes → REQs + BLUF summary (`<350w`), 1-page elicitation plans.
+2. **[02_specs_stories_rules.md](skills/ba-copilot-pro/playbooks/02_specs_stories_rules.md):** Agent-Ready User Stories (INVEST + SPIDR + Decision Tables + State Matrices + Constraints Matrices + Gherkin AC), full BRD/PRD specs, Business Rules, codebase-aware Data Dictionaries, **Cross-System API/Event Field Mapping (`Source → Transform → Target → DLQ`)**, and **Enterprise NFR Checklist** (WCAG 2.1 AA, RTO/RPO, Multi-Currency/FX/i18n).
+3. **[03_process_visuals_prototypes.md](skills/ba-copilot-pro/playbooks/03_process_visuals_prototypes.md):** Brownfield As-Is extraction from code (`[CODE-DRIFT]`), BPMN-ready structures, As-Is → To-Be redesign, 5 Whys RCA, Day-1 Operations SOPs, syntax-safe Mermaid visuals, UI design gap reviews, and standalone `.html` clickable prototypes.
+4. **[04_strategy_finance_governance.md](skills/ba-copilot-pro/playbooks/04_strategy_finance_governance.md):** Stakeholder Maps & Influence Analysis, RACI Bottleneck & Authority Audits, Conflict Mediation, MoSCoW / RICE / WSJF prioritization, tool-verified CFO Business Cases (Ramp-Up, Discounted Payback, IRR, NPV), and BLUF/RAG executive communications.
+5. **[05_audit_safeguards_impact.md](skills/ba-copilot-pro/playbooks/05_audit_safeguards_impact.md):** Codebase-aware 6-dimension Change Request Impact Analysis (with rollback triggers & 3 delivery options), 3-Lens Adversarial Spec Audits, unsoftened Assumptions Audits (`L×I / 25`), Scope Creep detection, Risk Registers, Sprint/Retro support, and 12-month Solution Pre-Mortems.
+6. **[06_ai_feature_ba.md](skills/ba-copilot-pro/playbooks/06_ai_feature_ba.md):** Production BA for AI/LLM features — Iron Rule separating LLM from Deterministic Policy Rule Engines, AI Routing Decision Tables, Asymmetric Confusion Matrices & Golden Eval Contracts (`EVAL-###`), Shadow → Canary → Circuit Breaker, Prompt Injection/Smurfing/PII guardrails, Model Drift/Deprecation SLAs, and peak-surge Token Economics.
+7. **[07_uat_migration_release.md](skills/ba-copilot-pro/playbooks/07_uat_migration_release.md):** End-of-lifecycle BA execution — Legacy Data Migration & Cut-Over specifications (`0.00` variance dry-run gate), UAT Execution Pack (Entry/Exit criteria, `S1–S4` defect triage, Business Sign-Off), full Requirements Traceability Matrix (`RTM`), Go/No-Go Release Readiness, and 30/60/90-day Post-Launch Benefit Realization audits.
+
+---
+
+## 🧪 Deterministic Verification Tools
+
+### 1. CFO Business Case Calculator (`financial_case_calc.py`)
+```bash
+python3 skills/ba-copilot-pro/scripts/financial_case_calc.py \
+  --capex 150 --build-months 3 --horizon-months 24 \
+  --monthly-benefit 75 --monthly-opex 15 --variable-opex 5 \
+  --ramp-curve 25,60,100 --leakage-stress 15 --discount-rate 0.10 \
+  --currency "k USD" --post-golive-ref
+```
+Outputs verified Markdown or JSON covering **Base Case**, **Adoption Ramp-Up (Fixed + Variable OPEX)**, **Benefit -30%**, **Cost +30%**, **Combined Stress**, **Leakage Stress**, **Tail Risk (Combined + Leakage)**, **ROI (TCO & CAPEX)**, **Simple & Discounted Payback**, **Annualized IRR**, **NPV**, and **Break-Even Thresholds**.
+
+### 2. Directional Traceability, Ambiguity & Mermaid Linter (`check_traceability.py`)
+```bash
+python3 skills/ba-copilot-pro/scripts/check_traceability.py --strict skills/ba-copilot-pro/examples
+```
+Detects **duplicate IDs**, **broken references**, **directional downstream coverage gaps** (catches lateral-only `FR` refs and `US` missing `AC`), **unmeasured vague language**, and **Mermaid syntax hazards** — verified automatically in [GitHub Actions CI](.github/workflows/verify.yml) alongside `python3 -B -m unittest discover -s tests -v`.
+
+### 3. Empirical Verification & Automated Test Suite
+Verified across **5 end-to-end pressure scenarios** (3 controlled RED–GREEN cross-language A/B scenarios + 2 clean Out-of-Distribution English `v2.2` scenarios with inspectable raw outputs covering Healthcare HIPAA EHR Migration/RTM and B2B Logistics Anti-Order-Taker/Ramp-Up Finance) plus **26 automated unit & repo-integrity tests**. Read the full evidence and methodology in [evals/red_green_verification_report.md](evals/red_green_verification_report.md).
+
+---
+
+## 🎓 Companion Skill: `ba-career-coach`
+
+Invoke explicitly via `/ba-career-coach` for BA CV translation, live realistic mock interviews with debriefs, domain practice cases with stakeholder roleplay, concept analogies, and harsh Senior BA portfolio grading (`A–F`) — separated cleanly at [skills/ba-career-coach/SKILL.md](skills/ba-career-coach/SKILL.md) with zero background token cost.
+
+---
+
+## 🤝 Author, Inspiration & License
+
+- **Author & v2.x Architecture:** [Quang](https://github.com/tmquang-dev)
+- **Original v1.0 Inspiration:** 43 BA prompts by [BAvolta.com](https://bavolta.com)
+- **License & Contributing:** [MIT License](LICENSE) — see [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
